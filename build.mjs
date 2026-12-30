@@ -1,6 +1,6 @@
 import {mkdir,copyFile,readFile,writeFile,rm} from 'node:fs/promises';
 await rm('dist',{recursive:true,force:true});await mkdir('dist');
-const files=[];
+const files=['comision_actualizada.js'];
 for(const file of files)await copyFile(file,'dist/'+file);
 try{await copyFile('estado.json','dist/estado.json')}catch(e){if(e.code!=='ENOENT')throw e}
 const html=await readFile('index.html','utf8');
